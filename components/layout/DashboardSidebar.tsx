@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import Image from "next/image";
 import {
   LayoutDashboard,
   Users,
@@ -11,7 +12,6 @@ import {
   LogOut,
   Menu,
   X,
-  Building2,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -58,24 +58,27 @@ export function DashboardSidebar({ role, userName }: DashboardSidebarProps) {
 
   const nav = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-white/10 px-5 py-6">
-        <Link href={role === "MANAGER" ? "/manager" : "/employee"} className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-sky-200">
-            <Building2 className="h-5 w-5" aria-hidden />
-          </span>
-          <span>
-            <span className="block text-xs font-medium uppercase tracking-[0.16em] text-sky-200/80">
-              Crystal Group
-            </span>
-            <span className="mt-1 block text-sm font-semibold text-white">
-              Performance Hub
-            </span>
+      <div className="border-b border-white/10 px-5 py-5">
+        <Link
+          href={role === "MANAGER" ? "/manager" : "/employee"}
+          className="flex w-full items-center justify-center gap-3 rounded-xl py-1"
+        >
+          <Image
+            src="/logo.jpg"
+            alt="Crystal Group logo"
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-lg bg-white object-contain p-0.5"
+          />
+          <span className="text-xs font-bold uppercase leading-tight tracking-[0.14em] text-white">
+            <span className="block">CRYSTAL</span>
+            <span className="block">GROUP</span>
           </span>
         </Link>
       </div>
 
-      <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-5">
-        <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-sidebar-text/55">
+      <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-6">
+        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-text/55">
           Workspace
         </p>
         {items.map((item) => {
@@ -91,36 +94,51 @@ export function DashboardSidebar({ role, userName }: DashboardSidebarProps) {
               href={item.href}
               onClick={() => setOpen(false)}
               aria-current={active ? "page" : undefined}
-              className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
+              className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-white/12 text-white shadow-sm ring-1 ring-white/10"
+                  ? "bg-sky-200/[0.09] text-white"
                   : "text-sidebar-text hover:bg-white/[0.07] hover:text-white"
               }`}
             >
-              <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? "text-sky-200" : "text-sidebar-text/70 group-hover:text-white"}`} aria-hidden />
+              {active ? (
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-sky-300"
+                />
+              ) : null}
+              <Icon
+                className={`h-[18px] w-[18px] shrink-0 ${
+                  active
+                    ? "text-sky-200"
+                    : "text-sidebar-text/70 group-hover:text-white"
+                }`}
+                aria-hidden
+              />
               {item.label}
             </Link>
           );
         })}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
-        <div className="mb-3 flex items-center gap-3 px-1">
+      <div className="mt-auto border-t border-white/10 px-4 py-4">
+        <div className="mb-3 flex items-center gap-3 rounded-xl px-2 py-2">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-200/15 text-xs font-semibold text-sky-100">
             {initials}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium text-white">{userName}</span>
-            <span className="mt-0.5 block text-xs text-sidebar-text/65">{role === "MANAGER" ? "Manager account" : "Employee account"}</span>
+            <span className="mt-0.5 block text-xs text-sidebar-text/65">
+              {role === "MANAGER" ? "Manager account" : "Employee account"}
+            </span>
           </span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-text transition hover:bg-white/10 hover:text-white"
+          className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
         >
-          <LogOut className="h-4 w-4" aria-hidden />
-          Logout
+          <LogOut className="h-[18px] w-[18px] text-sky-200" aria-hidden />
+          Log out
         </button>
       </div>
     </div>
@@ -128,24 +146,32 @@ export function DashboardSidebar({ role, userName }: DashboardSidebarProps) {
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 bg-sidebar text-sidebar-text lg:block">
+      <aside
+        aria-label="Primary sidebar"
+        className="sticky top-0 hidden h-screen w-[272px] shrink-0 bg-sidebar text-sidebar-text lg:block"
+      >
         {nav}
       </aside>
 
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border/80 bg-card/95 px-4 py-3 shadow-sm backdrop-blur lg:hidden">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <Building2 className="h-[18px] w-[18px]" aria-hidden />
-          </span>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">Crystal Group</p>
-            <p className="text-sm font-medium text-foreground">{userName}</p>
-          </div>
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border/80 bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="absolute left-1/2 flex -translate-x-1/2 items-center gap-3">
+          <Image
+            src="/logo.jpg"
+            alt="Crystal Group logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-lg bg-white object-contain p-0.5"
+          />
+          <p className="text-xs font-bold uppercase leading-tight tracking-[0.12em] text-foreground">
+            <span className="block">CRYSTAL</span>
+            <span className="block">GROUP</span>
+          </p>
         </div>
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen((v) => !v)}
           className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-white text-foreground transition hover:bg-slate-50"
         >
@@ -161,7 +187,13 @@ export function DashboardSidebar({ role, userName }: DashboardSidebarProps) {
             aria-label="Close menu overlay"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-[min(84vw,320px)] bg-sidebar shadow-2xl">
+          <div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            className="absolute inset-y-0 left-0 w-[min(84vw,320px)] bg-sidebar shadow-2xl"
+          >
             {nav}
           </div>
         </div>

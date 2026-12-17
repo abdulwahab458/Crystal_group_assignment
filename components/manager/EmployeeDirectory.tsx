@@ -120,7 +120,7 @@ export function EmployeeDirectory() {
         </div>
       </div>
 
-      {loading ? <LoadingState /> : null}
+      {loading ? <LoadingState variant="list" /> : null}
       {error ? <ErrorState message={error} onRetry={load} /> : null}
       {!loading && !error ? <EmployeeTable employees={employees} /> : null}
     </div>

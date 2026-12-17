@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import type { CommentAnalysisResult } from "@/lib/types";
 import { AnalysisResult } from "@/components/reviews/AnalysisResult";
 
@@ -26,6 +26,7 @@ export function CommentAnalyzer({
   onApplySuggested,
   onAnalysisSaved,
 }: CommentAnalyzerProps) {
+  const loadingDialogRef = useRef<HTMLDialogElement>(null);
   const [analysis, setAnalysis] = useState<CommentAnalysisResult | null>(null);
   const [suggested, setSuggested] = useState("");
   const [analyzedComment, setAnalyzedComment] = useState("");
@@ -39,6 +40,18 @@ export function CommentAnalyzer({
     comment.trim().length >= 5;
 
   const stale = Boolean(analysis && comment !== analyzedComment);
+
+  useEffect(() => {
+    const dialog = loadingDialogRef.current;
+    if (!dialog) return;
+
+    if (loading && !dialog.open) {
+      dialog.showModal();
+      dialog.focus();
+    } else if (!loading && dialog.open) {
+      dialog.close();
+    }
+  }, [loading]);
 
   async function runAnalysis() {
     if (
@@ -91,7 +104,7 @@ export function CommentAnalyzer({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" aria-busy={loading}>
       <div className="flex flex-col items-stretch justify-between gap-4 rounded-2xl border border-border/80 bg-slate-50/80 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
         <div>
           <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -144,6 +157,41 @@ export function CommentAnalyzer({
           onReanalyze={runAnalysis}
         />
       ) : null}
+
+      <dialog
+        ref={loadingDialogRef}
+        tabIndex={-1}
+        aria-modal="true"
+        aria-labelledby="comment-analysis-loading-title"
+        aria-describedby="comment-analysis-loading-description"
+        onCancel={(event) => event.preventDefault()}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-transparent p-0 text-foreground"
+      >
+        <div className="flex min-h-full items-center justify-center bg-slate-950/55 p-5 backdrop-blur-sm">
+          <div
+            role="status"
+            className="w-full max-w-sm rounded-2xl bg-white px-7 py-8 text-center shadow-2xl"
+          >
+            <LoaderCircle
+              className="mx-auto h-11 w-11 animate-spin text-primary"
+              aria-hidden
+            />
+            <h2
+              id="comment-analysis-loading-title"
+              className="mt-5 text-lg font-semibold text-foreground"
+            >
+              Analyzing your comment
+            </h2>
+            <p
+              id="comment-analysis-loading-description"
+              className="mt-2 text-sm leading-6 text-muted"
+            >
+              The AI is checking your feedback. Please wait while the analysis
+              finishes.
+            </p>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

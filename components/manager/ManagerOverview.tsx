@@ -62,7 +62,14 @@ export function ManagerOverview() {
     void load();
   }, []);
 
-  if (loading) return <LoadingState label="Loading manager dashboard..." />;
+  if (loading) {
+    return (
+      <LoadingState
+        label="Loading manager dashboard..."
+        variant="manager-dashboard"
+      />
+    );
+  }
   if (error) return <ErrorState message={error} onRetry={load} />;
   if (!stats) return null;
 
@@ -87,18 +94,21 @@ export function ManagerOverview() {
           title="Total employees"
           value={stats.totalEmployees}
           icon={Users}
+          tone="blue"
         />
         <StatCard
           title="Reviews completed"
           value={stats.reviewsCompletedThisMonth}
           subtitle="This month"
           icon={CheckCircle2}
+          tone="emerald"
         />
         <StatCard
           title="Reviews pending"
           value={stats.reviewsPendingThisMonth}
           subtitle="This month"
           icon={Clock3}
+          tone="amber"
         />
         <StatCard
           title="Average team performance"
@@ -109,6 +119,7 @@ export function ManagerOverview() {
           }
           subtitle="Out of 5.0"
           icon={Gauge}
+          tone="violet"
         />
       </div>
 

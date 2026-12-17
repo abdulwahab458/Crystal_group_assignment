@@ -7,6 +7,8 @@ import { DashboardHeader } from "@/components/layout/DashboardHeader";
 import { ReviewForm } from "@/components/reviews/ReviewForm";
 import { ArrowLeft } from "lucide-react";
 
+export const instant = false;
+
 type Params = { params: Promise<{ employeeId: string }> };
 
 export default async function ManagerReviewPage({ params }: Params) {
