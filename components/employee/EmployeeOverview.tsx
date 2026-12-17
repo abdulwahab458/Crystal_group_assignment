@@ -73,7 +73,14 @@ export function EmployeeOverview() {
     void load();
   }, []);
 
-  if (loading) return <LoadingState label="Loading your performance portal..." />;
+  if (loading) {
+    return (
+      <LoadingState
+        label="Loading your performance portal..."
+        variant="employee-dashboard"
+      />
+    );
+  }
   if (error) return <ErrorState message={error} onRetry={load} />;
   if (!data) return null;
 
@@ -106,6 +113,7 @@ export function EmployeeOverview() {
                   : "No data"
               }
               icon={BarChart3}
+              tone="blue"
             />
             <StatCard
               title="Latest review score"
@@ -115,16 +123,23 @@ export function EmployeeOverview() {
                   : "No data"
               }
               icon={CalendarDays}
+              tone="violet"
             />
             <StatCard
               title="Completed reviews"
               value={data.stats.reviewCount}
               icon={ClipboardList}
+              tone="emerald"
             />
             <StatCard
               title="Performance trend"
-              value={data.stats.trend.replaceAll("_", " ")}
+              value={data.stats.trend
+                .replaceAll("_", " ")
+                .toLowerCase()
+                .replace(/^./, (letter) => letter.toUpperCase())}
               icon={TrendingUp}
+              tone="amber"
+              valueSize="compact"
             />
           </div>
 

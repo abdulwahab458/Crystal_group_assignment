@@ -9,6 +9,8 @@ import { overallFromScores } from "@/lib/utils/scores";
 import { DashboardHeader } from "@/components/layout/DashboardHeader";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 
+export const instant = false;
+
 type Params = { params: Promise<{ employeeId: string }> };
 
 export default async function ManagerEmployeeDetailPage({ params }: Params) {

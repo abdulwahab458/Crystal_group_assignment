@@ -59,7 +59,7 @@ export function ManagerReviewsList() {
         description="All submitted monthly performance reviews."
       />
 
-      {loading ? <LoadingState /> : null}
+      {loading ? <LoadingState variant="list" /> : null}
       {error ? <ErrorState message={error} onRetry={load} /> : null}
       {!loading && !error && reviews.length === 0 ? (
         <EmptyState

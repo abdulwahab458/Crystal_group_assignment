@@ -100,7 +100,9 @@ export function GrowthSummaryPanel({ autoLoad = true }: { autoLoad?: boolean }) 
         </div>
       </div>
 
-      {loading ? <LoadingState label="Generating insights..." /> : null}
+      {loading ? (
+        <LoadingState label="Generating insights..." variant="summary" />
+      ) : null}
 
       {error ? (
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-warning">

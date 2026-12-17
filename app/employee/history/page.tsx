@@ -87,7 +87,7 @@ export default function EmployeeHistoryPage() {
         title="Performance history"
         description="Your monthly scores and manager feedback over time."
       />
-      {loading ? <LoadingState /> : null}
+      {loading ? <LoadingState variant="history" /> : null}
       {error ? <ErrorState message={error} onRetry={load} /> : null}
       {!loading && !error ? (
         <>

@@ -68,3 +68,33 @@ textarea {
 ::selection {
   background: color-mix(in srgb, var(--primary) 18%, white);
 }
+
+@media (max-height: 620px) and (max-width: 1023px) {
+  .login-main {
+    grid-template-rows: 19svh minmax(0, 1fr);
+  }
+
+  .login-hero-description {
+    display: none;
+  }
+
+  .login-form-panel {
+    padding-block: 0.5rem;
+  }
+
+  .login-form {
+    margin-top: 0.75rem;
+    row-gap: 0.625rem;
+  }
+
+  .login-demo {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .login-content h2 {
+    font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
+}
