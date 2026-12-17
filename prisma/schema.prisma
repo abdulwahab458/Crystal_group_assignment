@@ -1,0 +1,97 @@
+// Crystal Group — Monthly Performance Review System
+// Prisma schema for Supabase PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  MANAGER
+  EMPLOYEE
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  department   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Reviews received as an employee
+  employeeReviews Review[] @relation("EmployeeReviews")
+
+  // Reviews created as a manager
+  managerReviews Review[] @relation("ManagerReviews")
+
+  // Cached AI growth summaries for employees
+  growthSummaries GrowthSummary[]
+
+  @@index([role])
+  @@index([department])
+  @@map("users")
+}
+
+model Review {
+  id            String   @id @default(uuid()) @db.Uuid
+  employeeId    String   @db.Uuid
+  managerId     String   @db.Uuid
+  /// Normalized to the first day of the evaluated month (UTC)
+  reviewMonth   DateTime @db.Date
+  outputQuality Int
+  attendance    Int
+  teamwork      Int
+  comment       String   @db.Text
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  employee   User               @relation("EmployeeReviews", fields: [employeeId], references: [id], onDelete: Cascade)
+  manager    User               @relation("ManagerReviews", fields: [managerId], references: [id], onDelete: Restrict)
+  aiAnalysis AIReviewAnalysis?
+
+  @@unique([employeeId, reviewMonth])
+  @@index([employeeId])
+  @@index([managerId])
+  @@index([reviewMonth])
+  @@map("reviews")
+}
+
+model AIReviewAnalysis {
+  id                    String   @id @default(uuid()) @db.Uuid
+  reviewId              String   @unique @db.Uuid
+  originalComment       String   @db.Text
+  suggestedComment      String   @db.Text
+  qualityScore          Int
+  isSpecific            Boolean
+  hasActionableFeedback Boolean
+  mismatchDetected      Boolean
+  issues                Json
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@map("ai_review_analyses")
+}
+
+model GrowthSummary {
+  id             String   @id @default(uuid()) @db.Uuid
+  employeeId     String   @db.Uuid
+  summary        Json
+  reviewCount    Int
+  latestReviewId String   @db.Uuid
+  generatedAt    DateTime @default(now())
+
+  employee User @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+  @@index([latestReviewId])
+  @@map("growth_summaries")
+}
